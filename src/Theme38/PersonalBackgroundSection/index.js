@@ -1,0 +1,1 @@
+export { PersonalBackgroundSection } from "./PersonalBackgroundSection";
