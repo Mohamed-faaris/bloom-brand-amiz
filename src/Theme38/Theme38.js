@@ -1,18 +1,32 @@
 import React, { useState } from "react";
-import { PersonalBackgroundSection } from "./PersonalBackgroundSection";
-import { GoalsVisionSection } from "./GoalsVisionSection";
-import { TargetAudienceSection } from "./TargetAudienceSection";
-import { BrandVoiceSection } from "./BrandVoiceSection";
-import { DigitalPresenceSection } from "./DigitalPresenceSection";
-import { FormSummary } from "./FormSummary";
+import "./style.css";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  User,
+  Target,
+  Users,
+  Palette,
+  Globe,
+} from "lucide-react";
+import { PersonalBackgroundSection } from "./PersonalBackgroundSection/PersonalBackgroundSection";
+import { GoalsVisionSection } from "./GoalsVisionSection/GoalsVisionSection";
+import { TargetAudienceSection } from "./TargetAudienceSection/TargetAudienceSection";
+import { BrandVoiceSection } from "./BrandVoiceSection/BrandVoiceSection";
+import { DigitalPresenceSection } from "./DigitalPresenceSection/DigitalPresenceSection";
+import { FormSummary } from "./FormSummary/FormSummary";
 
 const sections = [
-  { id: "personal", title: "Personal Background" },
-  { id: "goals", title: "Goals & Vision" },
-  { id: "audience", title: "Target Audience" },
-  { id: "voice", title: "Brand Voice & Style" },
-  { id: "digital", title: "Digital Presence" },
-  { id: "summary", title: "Summary" },
+  { id: "personal", title: "Personal Background", icon: User },
+  { id: "goals", title: "Goals & Vision", icon: Target },
+  { id: "audience", title: "Target Audience", icon: Users },
+  { id: "voice", title: "Brand Voice & Style", icon: Palette },
+  { id: "digital", title: "Digital Presence", icon: Globe },
+  { id: "summary", title: "Summary", icon: Check },
 ];
 
 export const Theme38 = () => {
@@ -61,6 +75,8 @@ export const Theme38 = () => {
     }
   };
 
+  const progress = ((currentSection + 1) / sections.length) * 100;
+
   const renderCurrentSection = () => {
     switch (currentSection) {
       case 0:
@@ -106,49 +122,123 @@ export const Theme38 = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-4xl mx-auto px-4">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-center mb-4">
-            Personal Brand Assessment
+    <div className="min-h-screen bg-brand-gradient p-4 md:p-8">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8 fade-in">
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+            Personal Brand
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
+              {" "}
+              Assessment
+            </span>
           </h1>
-          <div className="flex justify-center space-x-4 mb-8">
-            {sections.map((section, index) => (
-              <button
-                key={section.id}
-                onClick={() => setCurrentSection(index)}
-                className={`px-4 py-2 rounded ${
-                  index === currentSection
-                    ? "bg-blue-500 text-white"
-                    : "bg-gray-200"
-                }`}
-              >
-                {section.title}
-              </button>
-            ))}
-          </div>
+          <p className="text-xl text-white/80 max-w-2xl mx-auto">
+            Discover your unique brand story and create a powerful personal
+            presence that resonates with your audience.
+          </p>
         </div>
 
-        <div className="bg-white rounded-lg shadow p-8">
-          {renderCurrentSection()}
-        </div>
+        {/* Progress Section */}
+        <Card className="form-card mb-8 scale-in">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-foreground">
+                Step {currentSection + 1} of {sections.length}
+              </h2>
+              <span className="text-sm text-muted-foreground">
+                {Math.round(progress)}% Complete
+              </span>
+            </div>
+            <Progress value={progress} className="h-2 mb-4" />
+            <div className="flex items-center justify-between">
+              {sections.map((section, index) => {
+                const Icon = section.icon;
+                const isActive = index === currentSection;
+                const isCompleted = index < currentSection;
 
-        <div className="flex justify-between mt-8">
-          <button
+                return (
+                  <div
+                    key={section.id}
+                    className={`flex flex-col items-center space-y-2 ${
+                      isActive
+                        ? "text-primary"
+                        : isCompleted
+                        ? "text-brand-success"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    <div
+                      className={`p-2 rounded-full transition-all duration-300 ${
+                        isActive
+                          ? "bg-primary text-primary-foreground brand-shadow"
+                          : isCompleted
+                          ? "bg-brand-success text-white"
+                          : "bg-muted"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="text-xs font-medium text-center hidden md:block">
+                      {section.title}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Form Section */}
+        <Card className="form-card slide-in">
+          <CardHeader>
+            <CardTitle className="text-2xl text-center text-foreground">
+              {sections[currentSection].title}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-6 md:p-8">
+            {renderCurrentSection()}
+          </CardContent>
+        </Card>
+
+        {/* Navigation */}
+        <div className="flex justify-between items-center mt-8 fade-in">
+          <Button
+            variant="outline"
             onClick={prevSection}
             disabled={currentSection === 0}
-            className="px-4 py-2 bg-gray-500 text-white rounded disabled:opacity-50"
+            className="flex items-center space-x-2"
           >
-            Previous
-          </button>
-          {currentSection < sections.length - 1 && (
-            <button
-              onClick={nextSection}
-              className="px-4 py-2 bg-blue-500 text-white rounded"
-            >
-              Next
-            </button>
-          )}
+            <ChevronLeft className="w-4 h-4" />
+            <span>Previous</span>
+          </Button>
+
+          <div className="hidden md:flex space-x-2">
+            {sections.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSection(index)}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentSection
+                    ? "bg-primary scale-125"
+                    : index < currentSection
+                    ? "bg-brand-success"
+                    : "bg-muted"
+                }`}
+              />
+            ))}
+          </div>
+
+          <Button
+            onClick={nextSection}
+            disabled={currentSection === sections.length - 1}
+            className="flex items-center space-x-2 bg-primary hover:bg-primary/90 brand-shadow"
+          >
+            <span>
+              {currentSection === sections.length - 2 ? "Review" : "Next"}
+            </span>
+            <ChevronRight className="w-4 h-4" />
+          </Button>
         </div>
       </div>
     </div>
