@@ -138,9 +138,7 @@ Generated on: ${new Date().toLocaleDateString()}`;
       <div className="grid gap-6">
         {/* Personal Background Summary */}
         <div className="form-card">
-          <h3 className="text-lg font-semibold mb-4 ">
-            Personal Background
-          </h3>
+          <h3 className="text-lg font-semibold mb-4 ">Personal Background</h3>
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm ">
               <div>
@@ -154,9 +152,7 @@ Generated on: ${new Date().toLocaleDateString()}`;
             </div>
             {formData.values.filter((v) => v.trim()).length > 0 && (
               <div>
-                <span className="font-medium text-sm">
-                  Core Values:
-                </span>
+                <span className="font-medium text-sm">Core Values:</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.values
                     .filter((v) => v.trim())
@@ -176,15 +172,11 @@ Generated on: ${new Date().toLocaleDateString()}`;
 
         {/* Goals Summary */}
         <div className="form-card">
-          <h3 className="text-lg font-semibold mb-4">
-            Goals & Vision
-          </h3>
+          <h3 className="text-lg font-semibold mb-4">Goals & Vision</h3>
           <div className="space-y-4">
             {formData.shortTermGoals && (
               <div>
-                <span className="font-medium text-sm">
-                  Short-term Goals:
-                </span>
+                <span className="font-medium text-sm">Short-term Goals:</span>
                 <p className="mt-1">{formData.shortTermGoals}</p>
               </div>
             )}
@@ -208,15 +200,11 @@ Generated on: ${new Date().toLocaleDateString()}`;
 
         {/* Brand Voice Summary */}
         <div className="form-card">
-          <h3 className="text-lg font-semibold mb-4">
-            Brand Voice & Style
-          </h3>
+          <h3 className="text-lg font-semibold mb-4">Brand Voice & Style</h3>
           <div className="space-y-4">
             {formData.personalityWords.filter((w) => w.trim()).length > 0 && (
               <div>
-                <span className="font-medium text-sm">
-                  Personality:
-                </span>
+                <span className="font-medium text-sm">Personality:</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.personalityWords
                     .filter((w) => w.trim())
@@ -244,15 +232,11 @@ Generated on: ${new Date().toLocaleDateString()}`;
 
         {/* Digital Presence Summary */}
         <div className="form-card">
-          <h3 className="text-lg font-semibold mb-4">
-            Digital Presence
-          </h3>
+          <h3 className="text-lg font-semibold mb-4">Digital Presence</h3>
           <div className="space-y-4">
             {formData.platforms && formData.platforms.length > 0 && (
               <div>
-                <span className="font-medium text-sm">
-                  Active Platforms:
-                </span>
+                <span className="font-medium text-sm">Active Platforms:</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.platforms.map((platform, index) => (
                     <span
@@ -267,9 +251,7 @@ Generated on: ${new Date().toLocaleDateString()}`;
             )}
             {formData.website && (
               <div>
-                <span className="font-medium text-sm">
-                  Website:
-                </span>
+                <span className="font-medium text-sm">Website:</span>
                 <p className="mt-1">{formData.website}</p>
               </div>
             )}
