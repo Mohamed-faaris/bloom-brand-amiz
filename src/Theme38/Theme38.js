@@ -1,8 +1,4 @@
 import React, { useState } from "react";
-import "./style.css";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
 import {
   ChevronLeft,
   ChevronRight,
@@ -19,6 +15,7 @@ import { TargetAudienceSection } from "./TargetAudienceSection/TargetAudienceSec
 import { BrandVoiceSection } from "./BrandVoiceSection/BrandVoiceSection";
 import { DigitalPresenceSection } from "./DigitalPresenceSection/DigitalPresenceSection";
 import { FormSummary } from "./FormSummary/FormSummary";
+import "./style.js";
 
 const sections = [
   { id: "personal", title: "Personal Background", icon: User },
@@ -140,8 +137,8 @@ export const Theme38 = () => {
         </div>
 
         {/* Progress Section */}
-        <Card className="form-card mb-8 scale-in">
-          <CardContent className="p-6">
+        <div className="form-card mb-8 scale-in">
+          <div className="p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold text-foreground">
                 Step {currentSection + 1} of {sections.length}
@@ -150,7 +147,12 @@ export const Theme38 = () => {
                 {Math.round(progress)}% Complete
               </span>
             </div>
-            <Progress value={progress} className="h-2 mb-4" />
+            <div className="w-full bg-white/20 rounded-full h-2 mb-4">
+              <div
+                className="bg-gradient-blue-purple h-2 rounded-full transition-all duration-300"
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
             <div className="flex items-center justify-between">
               {sections.map((section, index) => {
                 const Icon = section.icon;
@@ -186,32 +188,29 @@ export const Theme38 = () => {
                 );
               })}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Form Section */}
-        <Card className="form-card slide-in">
-          <CardHeader>
-            <CardTitle className="text-2xl text-center text-foreground">
+        <div className="form-card slide-in">
+          <div className="p-6 border-b border-white/20">
+            <h2 className="text-2xl text-center  font-semibold">
               {sections[currentSection].title}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-6 md:p-8">
-            {renderCurrentSection()}
-          </CardContent>
-        </Card>
+            </h2>
+          </div>
+          <div className="p-6 md:p-8">{renderCurrentSection()}</div>
+        </div>
 
         {/* Navigation */}
         <div className="flex justify-between items-center mt-8 fade-in">
-          <Button
-            variant="outline"
+          <button
             onClick={prevSection}
             disabled={currentSection === 0}
-            className="flex items-center space-x-2"
+            className="flex items-center space-x-2 px-4 py-2 border border-white/30 text-white rounded-lg hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Previous</span>
-          </Button>
+          </button>
 
           <div className="hidden md:flex space-x-2">
             {sections.map((_, index) => (
@@ -229,16 +228,16 @@ export const Theme38 = () => {
             ))}
           </div>
 
-          <Button
+          <button
             onClick={nextSection}
             disabled={currentSection === sections.length - 1}
-            className="flex items-center space-x-2 bg-primary hover:bg-primary/90 brand-shadow"
+            className="flex items-center space-x-2 px-4 py-2 border border-white/30 text-white rounded-lg hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
           >
             <span>
               {currentSection === sections.length - 2 ? "Review" : "Next"}
             </span>
             <ChevronRight className="w-4 h-4" />
-          </Button>
+          </button>
         </div>
       </div>
     </div>

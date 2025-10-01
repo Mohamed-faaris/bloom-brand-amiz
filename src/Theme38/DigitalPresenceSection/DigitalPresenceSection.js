@@ -1,4 +1,7 @@
 import React from "react";
+import { styles } from "./style.js";
+
+const applyStyle = (style) => style;
 
 const platformOptions = [
   "LinkedIn",
@@ -26,22 +29,49 @@ export const DigitalPresenceSection = ({ formData, updateFormData }) => {
   };
 
   return (
-    <div className="space-y-8 fade-in">
-      <div className="space-y-4">
-        <label className="text-sm font-medium">
+    <div style={applyStyle(styles.fadeIn)}>
+      <div style={applyStyle(styles.spaceY4)}>
+        <label
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Which social media platforms are you currently active on?
         </label>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div
+          style={{
+            ...applyStyle(styles.grid),
+            ...applyStyle(styles.gridCols2),
+            ...applyStyle(styles.gap4),
+          }}
+        >
           {platformOptions.map((platform) => (
-            <div key={platform} className="flex items-center space-x-3">
+            <div
+              key={platform}
+              style={{
+                ...applyStyle(styles.flex),
+                ...applyStyle(styles.itemsCenter),
+                ...applyStyle(styles.spaceX3),
+              }}
+            >
               <input
                 type="checkbox"
                 id={platform}
                 checked={formData.platforms?.includes(platform) || false}
                 onChange={() => handlePlatformToggle(platform)}
-                className="transition-all duration-200"
+                style={{
+                  ...applyStyle(styles.transitionAll),
+                  ...applyStyle(styles.duration200),
+                }}
               />
-              <label htmlFor={platform} className="text-sm cursor-pointer">
+              <label
+                htmlFor={platform}
+                style={{
+                  ...applyStyle(styles.textSm),
+                  ...applyStyle(styles.cursorPointer),
+                }}
+              >
                 {platform}
               </label>
             </div>
@@ -49,8 +79,14 @@ export const DigitalPresenceSection = ({ formData, updateFormData }) => {
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="website" className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="website"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           What is your website/blog URL (if any)?
         </label>
         <input
@@ -59,12 +95,27 @@ export const DigitalPresenceSection = ({ formData, updateFormData }) => {
           value={formData.website}
           onChange={(e) => updateFormData({ website: e.target.value })}
           placeholder="https://yourwebsite.com"
-          className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="challenges" className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="challenges"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Current pain points or challenges with your online presence:
         </label>
         <textarea
@@ -72,12 +123,28 @@ export const DigitalPresenceSection = ({ formData, updateFormData }) => {
           value={formData.challenges}
           onChange={(e) => updateFormData({ challenges: e.target.value })}
           placeholder="Describe any challenges you're facing: lack of engagement, inconsistent posting, unclear messaging, limited reach..."
-          className="min-h-[120px] transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.minH120px),
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="highlights" className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="highlights"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Any campaigns, content, or achievements you want highlighted first?
         </label>
         <textarea
@@ -85,7 +152,17 @@ export const DigitalPresenceSection = ({ formData, updateFormData }) => {
           value={formData.highlights}
           onChange={(e) => updateFormData({ highlights: e.target.value })}
           placeholder="List any successful campaigns, viral content, major achievements, or standout pieces you want to emphasize..."
-          className="min-h-[120px] transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.minH120px),
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
     </div>

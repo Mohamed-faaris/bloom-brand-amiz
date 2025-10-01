@@ -1,4 +1,7 @@
 import React from "react";
+import { styles } from "./style.js";
+
+const applyStyle = (style) => style;
 
 export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
   const updateAchievement = (index, value) => {
@@ -20,10 +23,23 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
   };
 
   return (
-    <div className="space-y-8 fade-in">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <label htmlFor="fullName" className="text-sm font-medium">
+    <div style={applyStyle(styles.fadeIn)}>
+      <div
+        style={{
+          ...applyStyle(styles.grid),
+          ...applyStyle(styles.gridCols1),
+          ...applyStyle(styles.gridCols2Md),
+          ...applyStyle(styles.gap6),
+        }}
+      >
+        <div style={applyStyle(styles.spaceY2)}>
+          <label
+            htmlFor="fullName"
+            style={{
+              ...applyStyle(styles.textSm),
+              ...applyStyle(styles.fontMedium),
+            }}
+          >
             Full Name *
           </label>
           <input
@@ -32,12 +48,27 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={formData.fullName}
             onChange={(e) => updateFormData({ fullName: e.target.value })}
             placeholder="Enter your full name"
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="preferredName" className="text-sm font-medium">
+        <div style={applyStyle(styles.spaceY2)}>
+          <label
+            htmlFor="preferredName"
+            style={{
+              ...applyStyle(styles.textSm),
+              ...applyStyle(styles.fontMedium),
+            }}
+          >
             Preferred Name for Branding
           </label>
           <input
@@ -46,14 +77,36 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={formData.preferredName}
             onChange={(e) => updateFormData({ preferredName: e.target.value })}
             placeholder="How would you like to be known?"
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <label htmlFor="currentRole" className="text-sm font-medium">
+      <div
+        style={{
+          ...applyStyle(styles.grid),
+          ...applyStyle(styles.gridCols1),
+          ...applyStyle(styles.gridCols2Md),
+          ...applyStyle(styles.gap6),
+        }}
+      >
+        <div style={applyStyle(styles.spaceY2)}>
+          <label
+            htmlFor="currentRole"
+            style={{
+              ...applyStyle(styles.textSm),
+              ...applyStyle(styles.fontMedium),
+            }}
+          >
             Current Role / Title *
           </label>
           <input
@@ -62,12 +115,27 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={formData.currentRole}
             onChange={(e) => updateFormData({ currentRole: e.target.value })}
             placeholder="e.g., Senior Marketing Manager"
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="organization" className="text-sm font-medium">
+        <div style={applyStyle(styles.spaceY2)}>
+          <label
+            htmlFor="organization"
+            style={{
+              ...applyStyle(styles.textSm),
+              ...applyStyle(styles.fontMedium),
+            }}
+          >
             Organization
           </label>
           <input
@@ -76,13 +144,27 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={formData.organization}
             onChange={(e) => updateFormData({ organization: e.target.value })}
             placeholder="Company or organization name"
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         </div>
       </div>
 
-      <div className="space-y-4">
-        <label className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY4)}>
+        <label
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Top 3 Career Achievements or Milestones
         </label>
         {formData.achievements.map((achievement, index) => (
@@ -92,13 +174,28 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={achievement}
             onChange={(e) => updateAchievement(index, e.target.value)}
             placeholder={`Achievement ${index + 1}`}
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         ))}
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="awards" className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="awards"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Awards, Recognitions, or Media Mentions
         </label>
         <textarea
@@ -106,12 +203,27 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
           value={formData.awards}
           onChange={(e) => updateFormData({ awards: e.target.value })}
           placeholder="List any awards, recognitions, media features, or notable mentions..."
-          className="min-h-[100px] transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.minH100px),
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
 
-      <div className="space-y-4">
-        <label className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY4)}>
+        <label
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Key Professional Skills or Expertise Areas
         </label>
         {formData.skills.map((skill, index) => (
@@ -121,13 +233,27 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={skill}
             onChange={(e) => updateSkill(index, e.target.value)}
             placeholder={`Skill ${index + 1}`}
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         ))}
       </div>
 
-      <div className="space-y-4">
-        <label className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY4)}>
+        <label
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Top 3 Personal Values or Guiding Principles
         </label>
         {formData.values.map((value, index) => (
@@ -137,7 +263,16 @@ export const PersonalBackgroundSection = ({ formData, updateFormData }) => {
             value={value}
             onChange={(e) => updateValue(index, e.target.value)}
             placeholder={`Value ${index + 1}`}
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         ))}
       </div>

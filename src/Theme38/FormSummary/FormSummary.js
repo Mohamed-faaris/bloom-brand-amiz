@@ -1,8 +1,5 @@
 import React from "react";
-import "../style.css";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import "../style.js";
 import { Download, Share2, Star } from "lucide-react";
 
 export const FormSummary = ({ formData }) => {
@@ -140,12 +137,12 @@ Generated on: ${new Date().toLocaleDateString()}`;
 
       <div className="grid gap-6">
         {/* Personal Background Summary */}
-        <Card className="form-card">
-          <CardHeader>
-            <CardTitle className="text-lg">Personal Background</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div className="form-card">
+          <h3 className="text-lg font-semibold mb-4 ">
+            Personal Background
+          </h3>
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm ">
               <div>
                 <span className="font-medium">Name:</span>{" "}
                 {formData.fullName || "Not provided"}
@@ -157,33 +154,38 @@ Generated on: ${new Date().toLocaleDateString()}`;
             </div>
             {formData.values.filter((v) => v.trim()).length > 0 && (
               <div>
-                <span className="font-medium text-sm">Core Values:</span>
+                <span className="font-medium text-sm">
+                  Core Values:
+                </span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.values
                     .filter((v) => v.trim())
                     .map((value, index) => (
-                      <Badge key={index} variant="secondary">
+                      <span
+                        key={index}
+                        className="px-3 py-1 bg-white/20  rounded-full text-sm"
+                      >
                         {value}
-                      </Badge>
+                      </span>
                     ))}
                 </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Goals Summary */}
-        <Card className="form-card">
-          <CardHeader>
-            <CardTitle className="text-lg">Goals & Vision</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <div className="form-card">
+          <h3 className="text-lg font-semibold mb-4">
+            Goals & Vision
+          </h3>
+          <div className="space-y-4">
             {formData.shortTermGoals && (
               <div>
-                <span className="font-medium text-sm">Short-term Goals:</span>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {formData.shortTermGoals}
-                </p>
+                <span className="font-medium text-sm">
+                  Short-term Goals:
+                </span>
+                <p className="mt-1">{formData.shortTermGoals}</p>
               </div>
             )}
             {formData.aims && formData.aims.length > 0 && (
@@ -191,32 +193,40 @@ Generated on: ${new Date().toLocaleDateString()}`;
                 <span className="font-medium text-sm">Aims:</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.aims.map((aim, index) => (
-                    <Badge key={index} variant="outline">
+                    <span
+                      key={index}
+                      className="px-3 py-1 border border-white/30 rounded-full text-sm"
+                    >
                       {aim}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Brand Voice Summary */}
-        <Card className="form-card">
-          <CardHeader>
-            <CardTitle className="text-lg">Brand Voice & Style</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <div className="form-card">
+          <h3 className="text-lg font-semibold mb-4">
+            Brand Voice & Style
+          </h3>
+          <div className="space-y-4">
             {formData.personalityWords.filter((w) => w.trim()).length > 0 && (
               <div>
-                <span className="font-medium text-sm">Personality:</span>
+                <span className="font-medium text-sm">
+                  Personality:
+                </span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.personalityWords
                     .filter((w) => w.trim())
                     .map((word, index) => (
-                      <Badge key={index} className="bg-primary/10 text-primary">
+                      <span
+                        key={index}
+                        className="px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-sm"
+                      >
                         {word}
-                      </Badge>
+                      </span>
                     ))}
                 </div>
               </div>
@@ -224,57 +234,61 @@ Generated on: ${new Date().toLocaleDateString()}`;
             {formData.tone && (
               <div>
                 <span className="font-medium text-sm">Tone:</span>
-                <Badge variant="secondary" className="ml-2">
+                <span className="ml-2 px-3 py-1 bg-white/20 rounded-full text-sm">
                   {formData.tone}
-                </Badge>
+                </span>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Digital Presence Summary */}
-        <Card className="form-card">
-          <CardHeader>
-            <CardTitle className="text-lg">Digital Presence</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <div className="form-card">
+          <h3 className="text-lg font-semibold mb-4">
+            Digital Presence
+          </h3>
+          <div className="space-y-4">
             {formData.platforms && formData.platforms.length > 0 && (
               <div>
-                <span className="font-medium text-sm">Active Platforms:</span>
+                <span className="font-medium text-sm">
+                  Active Platforms:
+                </span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {formData.platforms.map((platform, index) => (
-                    <Badge key={index} variant="outline">
+                    <span
+                      key={index}
+                      className="px-3 py-1 bg-white/20 rounded-full text-sm"
+                    >
                       {platform}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
               </div>
             )}
             {formData.website && (
               <div>
-                <span className="font-medium text-sm">Website:</span>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {formData.website}
-                </p>
+                <span className="font-medium text-sm">
+                  Website:
+                </span>
+                <p className="mt-1">{formData.website}</p>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
-        <Button
+        <button
           onClick={handleDownloadSummary}
-          className="flex items-center space-x-2 bg-primary hover:bg-primary/90 brand-shadow"
+          className="flex items-center px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-lg transition-all duration-300 brand-shadow"
         >
           <Download className="w-4 h-4" />
           <span>Download Summary</span>
-        </Button>
+        </button>
 
-        <Button
-          variant="outline"
-          className="flex items-center space-x-2"
+        <button
+          className="flex items-center px-3 py-1 border border-white/30 rounded-full transition-all duration-300 hover:bg-white/10"
           onClick={() => {
             if (navigator.share) {
               navigator.share({
@@ -287,7 +301,7 @@ Generated on: ${new Date().toLocaleDateString()}`;
         >
           <Share2 className="w-4 h-4" />
           <span>Share Achievement</span>
-        </Button>
+        </button>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import React from "react";
+import { styles } from "./style.js";
 
 const aimOptions = [
   "Thought leadership",
@@ -6,6 +7,8 @@ const aimOptions = [
   "Consulting / monetization",
   "Community building",
 ];
+
+const applyStyle = (style) => style;
 
 export const GoalsVisionSection = ({ formData, updateFormData }) => {
   const handleAimToggle = (aim) => {
@@ -17,9 +20,15 @@ export const GoalsVisionSection = ({ formData, updateFormData }) => {
   };
 
   return (
-    <div className="space-y-8 fade-in">
-      <div className="space-y-2">
-        <label htmlFor="shortTermGoals" className="text-sm font-medium">
+    <div style={applyStyle(styles.fadeIn)}>
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="shortTermGoals"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           What are your short-term goals (6–12 months) for your personal brand?
           *
         </label>
@@ -28,12 +37,28 @@ export const GoalsVisionSection = ({ formData, updateFormData }) => {
           value={formData.shortTermGoals}
           onChange={(e) => updateFormData({ shortTermGoals: e.target.value })}
           placeholder="Describe your short-term objectives, what you want to achieve in the next 6-12 months..."
-          className="min-h-[120px] transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.minH120px),
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="longTermGoals" className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="longTermGoals"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           What are your long-term goals (3–5 years)?
         </label>
         <textarea
@@ -41,12 +66,28 @@ export const GoalsVisionSection = ({ formData, updateFormData }) => {
           value={formData.longTermGoals}
           onChange={(e) => updateFormData({ longTermGoals: e.target.value })}
           placeholder="Share your vision for where you want your personal brand to be in 3-5 years..."
-          className="min-h-[120px] transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.minH120px),
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="audiencePerception" className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY2)}>
+        <label
+          htmlFor="audiencePerception"
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           How would you like your audience to perceive your personal brand?
         </label>
         <textarea
@@ -56,33 +97,79 @@ export const GoalsVisionSection = ({ formData, updateFormData }) => {
             updateFormData({ audiencePerception: e.target.value })
           }
           placeholder="Describe the perception, emotions, and thoughts you want people to have when they think of your brand..."
-          className="min-h-[120px] transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+          style={{
+            ...applyStyle(styles.minH120px),
+            ...applyStyle(styles.transitionAll),
+            ...applyStyle(styles.duration300),
+            ...applyStyle(styles.wFull),
+            ...applyStyle(styles.px3),
+            ...applyStyle(styles.py2),
+            ...applyStyle(styles.border),
+            ...applyStyle(styles.borderGray300),
+            ...applyStyle(styles.roundedMd),
+          }}
         />
       </div>
 
-      <div className="space-y-4">
-        <label className="text-sm font-medium">
+      <div style={applyStyle(styles.spaceY4)}>
+        <label
+          style={{
+            ...applyStyle(styles.textSm),
+            ...applyStyle(styles.fontMedium),
+          }}
+        >
           Are you aiming for: (Select all that apply)
         </label>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+          style={{
+            ...applyStyle(styles.grid),
+            ...applyStyle(styles.gridCols1),
+            ...applyStyle(styles.gridCols2Md),
+            ...applyStyle(styles.gap4),
+          }}
+        >
           {aimOptions.map((aim) => (
-            <div key={aim} className="flex items-center space-x-3">
+            <div
+              key={aim}
+              style={{
+                ...applyStyle(styles.flex),
+                ...applyStyle(styles.itemsCenter),
+                ...applyStyle(styles.spaceX3),
+              }}
+            >
               <input
                 type="checkbox"
                 id={aim}
                 checked={formData.aims?.includes(aim) || false}
                 onChange={() => handleAimToggle(aim)}
-                className="transition-all duration-200"
+                style={{
+                  ...applyStyle(styles.transitionAll),
+                  ...applyStyle(styles.duration200),
+                }}
               />
-              <label htmlFor={aim} className="text-sm cursor-pointer">
+              <label
+                htmlFor={aim}
+                style={{
+                  ...applyStyle(styles.textSm),
+                  ...applyStyle(styles.cursorPointer),
+                }}
+              >
                 {aim}
               </label>
             </div>
           ))}
         </div>
 
-        <div className="space-y-2 mt-4">
-          <label htmlFor="otherAims" className="text-sm font-medium">
+        <div
+          style={{ ...applyStyle(styles.spaceY2), ...applyStyle(styles.mt4) }}
+        >
+          <label
+            htmlFor="otherAims"
+            style={{
+              ...applyStyle(styles.textSm),
+              ...applyStyle(styles.fontMedium),
+            }}
+          >
             Other:
           </label>
           <input
@@ -91,7 +178,16 @@ export const GoalsVisionSection = ({ formData, updateFormData }) => {
             value={formData.otherAims}
             onChange={(e) => updateFormData({ otherAims: e.target.value })}
             placeholder="Specify other aims or goals..."
-            className="transition-all duration-300 focus:ring-2 focus:ring-primary/20 w-full px-3 py-2 border border-gray-300 rounded-md"
+            style={{
+              ...applyStyle(styles.transitionAll),
+              ...applyStyle(styles.duration300),
+              ...applyStyle(styles.wFull),
+              ...applyStyle(styles.px3),
+              ...applyStyle(styles.py2),
+              ...applyStyle(styles.border),
+              ...applyStyle(styles.borderGray300),
+              ...applyStyle(styles.roundedMd),
+            }}
           />
         </div>
       </div>
